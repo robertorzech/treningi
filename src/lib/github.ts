@@ -25,7 +25,7 @@ async function call(c: SyncConfig, path: string, init: RequestInit = {}, accept 
 function explain(status: number): Error {
   if (status === 401) return new Error('GitHub nie przyjął tokenu. Mógł wygasnąć albo jest niepełny.');
   if (status === 403) return new Error('Brak uprawnień albo chwilowy limit GitHuba. Token potrzebuje „Contents: Read and write”.');
-  if (status === 404) return new Error('Nie widzę tego repozytorium. Sprawdź nazwę i czy token ma do niego dostęp.');
+  if (status === 404) return new Error('Token działa, ale nie widzi tego repozytorium. Na GitHubie otwórz ten token, kliknij Edit i w Repository access wybierz to repo. Sprawdź też nazwę.');
   return new Error(`GitHub odpowiedział błędem ${status}. Spróbuję ponownie.`);
 }
 

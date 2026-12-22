@@ -118,3 +118,5 @@ input:not([type='checkbox'], [type='file']), select { width: 100%; min-height: 4
 .grid i { position: absolute; bottom: 4px; width: 18px; height: 4px; border-radius: 2px; background: var(--ok); }
 .grid .trained i { background: #0f5a1c; }
 .sync { display: flex; flex-direction: column; gap: 10px; }
+/* iOS po dodaniu do ekranu głównego zaniża 100dvh o pasek stanu, co zostawia pustkę pod menu. */
+@media (display-mode: standalone) { html, body, #root, .app { height: 100vh; } }

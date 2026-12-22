@@ -4,6 +4,7 @@ import type { Update } from '../App.tsx';
 import { EX, blockSec, blocksFor, isDeload } from '../lib/plan.ts';
 import { elapsed, locate, mmss, num, perSide, roundKg, suggest } from '../lib/logic.ts';
 import { beep, unlockSound, useNow, useWakeLock } from '../lib/device.ts';
+import { Figure, Films } from './Figure.tsx';
 import { ExInfo } from './PlanView.tsx';
 
 type Patch = (fn: (a: Active) => Partial<Active>) => void;
@@ -115,8 +116,10 @@ function Steps({ block, a, now, patch, sound }: Props<Extract<Block, { kind: 'st
       {show && (
         <div className="cue">
           {!s.ex && <b>Za chwilę: {EX[show].name}</b>}
+          <Figure id={show} />
           <p>{EX[show].cue}</p>
           {EX[show].scale && <p className="muted">{EX[show].scale}</p>}
+          <Films id={show} />
         </div>
       )}
       {s.ex && next?.ex && <p className="muted">Potem: {EX[next.ex].name}</p>}

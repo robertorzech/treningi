@@ -22,6 +22,8 @@ Historia zapisuje się tylko w przeglądarce telefonu. Kopię zrobisz w Ustawien
 
 Ćwiczenia, serie i ciężary startowe są w `src/lib/plan.ts`.
 
+Rysunki ćwiczeń są własne, zapisane jako pozy w `src/lib/figures.ts`.
+
 ## Uruchomienie
 
 ```bash

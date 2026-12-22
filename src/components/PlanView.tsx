@@ -1,14 +1,18 @@
 import { useState } from 'react';
 import type { Block, DayId } from '../types.ts';
+import { Figure, Films } from './Figure.tsx';
 import { DAYS, EX, blockSec, blocksFor } from '../lib/plan.ts';
 
 export function ExInfo({ id, extra }: { id: string; extra?: string }) {
   const e = EX[id];
+  const [open, setOpen] = useState(false);
   return (
-    <details className="ex">
+    <details className="ex" onToggle={(ev) => setOpen(ev.currentTarget.open)}>
       <summary><span>{e.name}</span>{extra && <b>{extra}</b>}</summary>
+      {open && <Figure id={id} />}
       <p>{e.cue}</p>
       {e.scale && <p className="muted">{e.scale}</p>}
+      <Films id={id} />
     </details>
   );
 }
@@ -27,6 +31,7 @@ export function PlanView() {
   return (
     <>
       <h1>Plan</h1>
+      <p className="muted">Dotknij ćwiczenia, żeby zobaczyć rysunek i opis.</p>
       <div className="seg" role="group" aria-label="Trening">
         {DAYS.map((d) => <button key={d.id} aria-pressed={d.id === day} onClick={() => setDay(d.id)}>{d.id}</button>)}
       </div>

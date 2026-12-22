@@ -73,7 +73,7 @@ input:not([type='checkbox'], [type='file']), select { width: 100%; min-height: 4
 .timer.pause { background: #1d2b2a; }
 .timer h2 { min-height: 2.5em; display: grid; place-items: center; }
 .note { font-size: 1.15rem; color: var(--accent); font-weight: 600; }
-.digits { font-size: clamp(5rem, 28vw, 8.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+.digits { font-size: clamp(4.5rem, 23vw, 7rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
 .cue { display: flex; flex-direction: column; gap: 6px; }
 .big-done { font-size: 1.5rem; font-weight: 700; padding: 40px 0; text-align: center; }
 .stepper { display: flex; align-items: center; gap: 10px; }
@@ -87,3 +87,19 @@ input:not([type='checkbox'], [type='file']), select { width: 100%; min-height: 4
 .rest b { font-size: 1.4rem; }
 .workout > footer { display: flex; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 .workout > footer .primary { flex: 1; }
+
+.figure { display: block; width: 100%; max-height: 240px; background: #1b1815; border-radius: 14px; margin: 4px 0 12px; }
+.figure.two { display: grid; grid-template-columns: 1fr 1fr; }
+.figure path { fill: none; stroke: var(--text); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.figure .torso { stroke-width: 11; }
+.figure .gap { stroke: #1b1815; stroke-width: 13; }
+.figure .far path { stroke: #8d8375; }
+.figure .head { fill: var(--text); }
+.figure .floor { stroke: var(--line); stroke-width: 2; }
+.figure .solid { stroke: #6b6154; stroke-width: 6; }
+.figure .band { stroke: var(--accent); stroke-width: 3.5; }
+.figure .strap { stroke: #ffb37f; stroke-width: 2.5; }
+.figure .disc { fill: rgb(255 122 47 / 0.3); stroke: var(--accent); stroke-width: 3; }
+.figure .hub { fill: var(--accent); }
+.figure .kneeband { fill: none; stroke: var(--accent); stroke-width: 4; }
+.films { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 8px; color: #ffb37f; font-weight: 600; text-underline-offset: 4px; }

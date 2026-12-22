@@ -76,3 +76,22 @@ export const mmss = (sec: number) => {
 };
 export const num = (n: number) => String(Math.round(n * 100) / 100).replace('.', ',');
 export const perSide = (kg: number) => (kg <= BAR ? 'pusta sztanga' : `po ${num((kg - BAR) / 2)} kg na stronę`);
+
+/** Dzień w czasie lokalnym, np. 2026-12-22. */
+export const dayKey = (at: number | Date) => {
+  const d = new Date(at);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+/** Dni miesiąca od poniedziałku; null to puste pole przed pierwszym dniem. */
+export function monthCells(year: number, month: number): (Date | null)[] {
+  const blank = (new Date(year, month, 1).getDay() + 6) % 7;
+  const days = new Date(year, month + 1, 0).getDate();
+  return [...Array<null>(blank).fill(null), ...Array.from({ length: days }, (_, i) => new Date(year, month, i + 1))];
+}
+
+export function daysAgo(at: number, now: number): string {
+  const mid = (t: number) => new Date(t).setHours(0, 0, 0, 0);
+  const n = Math.round((mid(now) - mid(at)) / 86400000);
+  return n <= 0 ? 'dzisiaj' : n === 1 ? 'wczoraj' : `${n} dni temu`;
+}

@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import type { Data, DayId } from '../types.ts';
 import type { Update } from '../App.tsx';
 import { DAYS, blockSec, blocksFor, isDeload } from '../lib/plan.ts';
-import { nextUp } from '../lib/logic.ts';
+import { daysAgo, nextUp } from '../lib/logic.ts';
 
 function weekStart() {
   const d = new Date();
@@ -22,11 +22,15 @@ export function Today({ data, update, start, resume }: {
   const done = data.sessions.filter((s) => s.at >= weekStart()).length;
   const km = data.runs.filter((r) => r.at >= weekStart()).reduce((s, r) => s + r.km, 0);
   const a = data.active;
+  const last = data.sessions.at(-1);
 
   return (
     <>
       <h1>Dziś</h1>
       <p className="muted">W tym tygodniu: {done} z 3 treningów, {km.toLocaleString('pl', { maximumFractionDigits: 1 })} km biegu</p>
+      {last && (
+        <p>Ostatnio: <b>trening {last.day}</b>, {new Date(last.at).toLocaleDateString('pl', { weekday: 'long', day: 'numeric', month: 'long' })} ({daysAgo(last.at, Date.now())})</p>
+      )}
 
       {a ? (
         <section className="hero">

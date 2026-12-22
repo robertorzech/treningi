@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BAR, DAYS, EX, blockSec, blocksFor } from '../src/lib/plan.ts';
-import { elapsed, emptyData, locate, nextUp, parseData, suggest } from '../src/lib/logic.ts';
+import { dayKey, daysAgo, elapsed, emptyData, locate, monthCells, nextUp, parseData, suggest } from '../src/lib/logic.ts';
 import type { DayId, Lift, Session, SetLog } from '../src/types.ts';
 
 const S = emptyData().settings;
@@ -57,4 +57,16 @@ test('kopia danych', () => {
   assert.deepEqual(parseData(JSON.stringify(d)), d);
   assert.throws(() => parseData('{}'));
   assert.throws(() => parseData('null'));
+});
+
+test('kalendarz', () => {
+  const dec = monthCells(2026, 11); // 1 grudnia 2026 to wtorek
+  assert.equal(dec.length, 1 + 31);
+  assert.equal(dec[0], null);
+  assert.equal(dayKey(dec[1]!), '2026-12-01');
+  assert.equal(monthCells(2027, 1).length, 28); // luty zaczyna się w poniedziałek
+  const at = (d: number, h: number) => new Date(2026, 11, d, h).getTime();
+  assert.equal(daysAgo(at(22, 7), at(22, 21)), 'dzisiaj');
+  assert.equal(daysAgo(at(21, 23), at(22, 1)), 'wczoraj');
+  assert.equal(daysAgo(at(19, 23), at(22, 1)), '3 dni temu');
 });

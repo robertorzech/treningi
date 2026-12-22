@@ -10,7 +10,7 @@ import { ExInfo } from './PlanView.tsx';
 type Patch = (fn: (a: Active) => Partial<Active>) => void;
 interface Props<B> { block: B; a: Active; now: number; patch: Patch; sound: boolean; data: Data }
 
-/** Krótkie sygnały 3-2-1 i długi, gdy odcinek się kończy. */
+/** Krótkie sygnały przez ostatnie 5 sekund i długi, gdy odcinek się kończy. */
 function useCues(left: number, key: string | number, running: boolean, sound: boolean) {
   const sec = Math.ceil(left);
   const prev = useRef({ key, sec });
@@ -19,7 +19,7 @@ function useCues(left: number, key: string | number, running: boolean, sound: bo
     prev.current = { key, sec };
     if (!running) return;
     if (p.key !== key || (sec === 0 && p.sec > 0)) beep(sound, true);
-    else if (sec !== p.sec && sec > 0 && sec <= 3) beep(sound);
+    else if (sec !== p.sec && sec > 0 && sec <= 5) beep(sound);
   }, [sec, key, running, sound]);
 }
 

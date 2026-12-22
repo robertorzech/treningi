@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Data, DayId } from './types.ts';
 import { emptyData, parseData } from './lib/logic.ts';
 import { unlockSound } from './lib/device.ts';
+import { useSync } from './lib/sync.ts';
 import { Today } from './components/Today.tsx';
 import { PlanView } from './components/PlanView.tsx';
 import { Progress } from './components/Progress.tsx';
@@ -32,6 +33,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('today');
   const [open, setOpen] = useState(false);
   const [saveError, setSaveError] = useState(false);
+  const sync = useSync(data, setData);
 
   useEffect(() => {
     try {
@@ -59,10 +61,11 @@ export default function App() {
       ) : (
         <>
           <main key={tab}>
+            {tab !== 'settings' && sync.status.state === 'error' && <p className="late" role="alert">Synchronizacja nie działa: {sync.status.msg}</p>}
             {tab === 'today' && <Today data={data} update={setData} start={start} resume={() => { unlockSound(); setOpen(true); }} />}
             {tab === 'plan' && <PlanView />}
             {tab === 'progress' && <Progress data={data} update={setData} />}
-            {tab === 'settings' && <SettingsView data={data} update={setData} />}
+            {tab === 'settings' && <SettingsView data={data} update={setData} sync={sync} />}
           </main>
           <nav>
             {TABS.map(([id, label]) => (

@@ -27,7 +27,7 @@ export function Progress({ data, update }: { data: Data; update: Update }) {
   const remove = (id: string) => {
     if (confirm('Usunąć ten wpis?')) {
       setDay(null);
-      update((d) => ({ ...d, sessions: d.sessions.filter((s) => s.id !== id), runs: d.runs.filter((r) => r.id !== id) }));
+      update((d) => ({ ...d, sessions: d.sessions.filter((s) => s.id !== id), runs: d.runs.filter((r) => r.id !== id), deleted: { ...d.deleted, [id]: Date.now() } }));
     }
   };
 

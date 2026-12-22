@@ -95,3 +95,32 @@ export function daysAgo(at: number, now: number): string {
   const n = Math.round((mid(now) - mid(at)) / 86400000);
   return n <= 0 ? 'dzisiaj' : n === 1 ? 'wczoraj' : `${n} dni temu`;
 }
+
+/** Łączy dane z dwóch urządzeń. Wpisy się sumują, usunięte nie wracają, ustawienia biorą nowszą wersję. */
+export function merge(local: Data, remote: Data): Data {
+  const deleted: Record<string, number> = { ...local.deleted, ...remote.deleted };
+  const join = <T extends { id: string; at: number }>(a: T[], b: T[]): T[] =>
+    [...new Map([...a, ...b].map((x) => [x.id, x])).values()]
+      .filter((x) => !(x.id in deleted))
+      .sort((x, y) => x.at - y.at || (x.id < y.id ? -1 : 1));
+  const mine = (local.settingsAt ?? 0) > (remote.settingsAt ?? 0);
+  return {
+    ...local,
+    sessions: join(local.sessions, remote.sessions),
+    runs: join(local.runs, remote.runs),
+    settings: mine ? local.settings : remote.settings,
+    settingsAt: mine ? local.settingsAt : remote.settingsAt,
+    deleted,
+  };
+}
+
+/** Część danych, która trafia na GitHuba, w stałej kolejności. */
+export function sharedText(d: Data): string {
+  const m = merge(d, d);
+  const deleted = Object.fromEntries(Object.entries(m.deleted ?? {}).sort(([a], [b]) => (a < b ? -1 : 1)));
+  const { step, plates, sound } = m.settings;
+  return JSON.stringify({
+    version: 1, sessions: m.sessions, runs: m.runs,
+    settings: { step, plates, sound }, settingsAt: m.settingsAt ?? 0, deleted,
+  }, null, 1);
+}

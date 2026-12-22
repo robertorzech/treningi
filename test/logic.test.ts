@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BAR, DAYS, EX, blockSec, blocksFor } from '../src/lib/plan.ts';
-import { dayKey, daysAgo, elapsed, emptyData, locate, monthCells, nextUp, parseData, suggest } from '../src/lib/logic.ts';
+import { dayKey, daysAgo, elapsed, emptyData, locate, merge, monthCells, nextUp, parseData, sharedText, suggest } from '../src/lib/logic.ts';
 import type { DayId, Lift, Session, SetLog } from '../src/types.ts';
 
 const S = emptyData().settings;
@@ -69,4 +69,16 @@ test('kalendarz', () => {
   assert.equal(daysAgo(at(22, 7), at(22, 21)), 'dzisiaj');
   assert.equal(daysAgo(at(21, 23), at(22, 1)), 'wczoraj');
   assert.equal(daysAgo(at(19, 23), at(22, 1)), '3 dni temu');
+});
+
+test('łączenie danych z dwóch urządzeń', () => {
+  const at = (id: string, t: number): Session => ({ ...ses(40, [8]), id, at: t });
+  const a = { ...emptyData(), sessions: [at('a', 1), at('c', 3)], deleted: { x: 9 } };
+  const b = { ...emptyData(), sessions: [at('b', 2), at('x', 4)], settings: { step: 5, plates: 80, sound: true }, settingsAt: 7 };
+  const m = merge(a, b);
+  assert.deepEqual(m.sessions.map((s) => s.id), ['a', 'b', 'c']);
+  assert.equal(m.settings.step, 5);
+  assert.equal(sharedText(m), sharedText(merge(b, a)));
+  assert.equal(sharedText(merge(m, parseData(sharedText(m)))), sharedText(m));
+  assert.ok(!sharedText(m).includes('active'));
 });

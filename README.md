@@ -16,7 +16,7 @@ Aplikacja na telefon (PWA) z planem trzech treningów po 60 minut, w stylu cross
 
 Cykl trwa 4 tygodnie, czwarty jest lżejszy. Kondycja ma dwie wersje na zmianę. Po komplecie górnej liczby powtórzeń aplikacja podnosi ciężar. Ćwiczenia są dobrane tak, żeby oszczędzać kolana.
 
-Historia zapisuje się tylko w przeglądarce telefonu. Kopię zrobisz w Ustawieniach.
+Historia zapisuje się w przeglądarce telefonu. Po włączeniu synchronizacji w Ustawieniach trafia też do pliku `treningi.json` w twoim **prywatnym** repo, wspólnego dla wszystkich urządzeń. Potrzebny jest fine-grained token GitHub z dostępem tylko do tego repo i uprawnieniem Contents: Read and write. Token zostaje na urządzeniu.
 
 ## Zmiana planu
 

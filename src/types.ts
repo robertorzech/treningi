@@ -70,4 +70,7 @@ export interface Data {
   runs: Run[];
   settings: Settings;
   active: Active | null;
+  settingsAt?: number;
+  /** Identyfikatory usuniętych wpisów, żeby nie wróciły z drugiego urządzenia. */
+  deleted?: Record<string, number>;
 }

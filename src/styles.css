@@ -117,3 +117,4 @@ input:not([type='checkbox'], [type='file']), select { width: 100%; min-height: 4
 .grid button[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--text); }
 .grid i { position: absolute; bottom: 4px; width: 18px; height: 4px; border-radius: 2px; background: var(--ok); }
 .grid .trained i { background: #0f5a1c; }
+.sync { display: flex; flex-direction: column; gap: 10px; }
